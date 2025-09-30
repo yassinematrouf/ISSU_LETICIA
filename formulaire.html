@@ -3,77 +3,141 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Formulaire simple</title>
+  <title>Formulaire Dynamique</title>
   <style>
-    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;}
-    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f4f7fb;margin:0;padding:20px}
-    .card{background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(20,30,60,0.08);padding:22px;max-width:520px;width:100%}
-    h1{margin:0 0 12px;font-size:20px}
-    .field{display:flex;flex-direction:column;margin-bottom:12px}
-    label{font-size:13px;margin-bottom:6px}
-    input[type="text"],input[type="email"],textarea,select{padding:10px;border:1px solid #dcdfe8;border-radius:8px;font-size:14px}
-    textarea{min-height:100px;resize:vertical}
-    .row{display:flex;gap:12px}
-    .small{flex:1}
-    .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
-    button{padding:10px 14px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
-    button[type="reset"]{background:#e6eaf5;color:#222}
-    .note{font-size:12px;color:#666;margin-top:10px}
-    pre.output{background:#0b1220;color:#dff0d8;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
-    @media (max-width:480px){.row{flex-direction:column}}
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+    body{
+      margin:0;
+      font-family:'Poppins', sans-serif;
+      background:linear-gradient(135deg,#4f46e5,#9333ea);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      color:#fff;
+    }
+    .card{
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      border-radius:20px;
+      padding:30px;
+      width:100%;
+      max-width:520px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.2);
+      animation:fadeInUp 1s ease;
+    }
+    @keyframes fadeInUp{
+      0%{opacity:0;transform:translateY(50px)}
+      100%{opacity:1;transform:translateY(0)}
+    }
+    h1{
+      margin-top:0;
+      font-weight:700;
+      font-size:2rem;
+      text-align:center;
+      color:#fff;
+      animation:glow 2s infinite alternate;
+    }
+    @keyframes glow{
+      from{text-shadow:0 0 10px #fff,0 0 20px #c084fc}
+      to{text-shadow:0 0 20px #fff,0 0 40px #a855f7}
+    }
+    label{
+      font-size:0.9rem;
+      margin-bottom:5px;
+      color:#f0f0f0;
+    }
+    input,textarea,select{
+      width:100%;
+      padding:10px 12px;
+      border:none;
+      border-radius:12px;
+      margin-bottom:15px;
+      font-size:1rem;
+      color:#333;
+      background:#fff;
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    input:focus,textarea:focus,select:focus{
+      outline:none;
+      box-shadow:0 0 10px #c084fc;
+      transform:scale(1.02);
+    }
+    .actions{
+      display:flex;
+      justify-content:space-between;
+    }
+    button{
+      padding:12px 18px;
+      border:none;
+      border-radius:12px;
+      background:linear-gradient(90deg,#8b5cf6,#ec4899);
+      color:#fff;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    button:hover{
+      transform:translateY(-3px) scale(1.05);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+    button[type="reset"]{
+      background:linear-gradient(90deg,#64748b,#334155);
+    }
+    .note{
+      font-size:0.8rem;
+      text-align:center;
+      margin-top:10px;
+      color:#e2e8f0;
+    }
+    pre.output{
+      background:#1e293b;
+      color:#a7f3d0;
+      padding:15px;
+      border-radius:12px;
+      font-size:0.9rem;
+      max-height:150px;
+      overflow:auto;
+    }
   </style>
 </head>
 <body>
   <form class="card" id="contactForm">
-    <h1>Contact / Test du formulaire</h1>
+    <h1>Contactez-moi</h1>
+    <label for="name">Nom complet</label>
+    <input id="name" name="name" type="text" placeholder="Jean Dupont" required />
 
-    <div class="field">
-      <label for="name">Nom complet</label>
-      <input id="name" name="name" type="text" placeholder="Jean Dupont" required />
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" placeholder="jean@example.com" required />
+
+    <label for="subject">Sujet</label>
+    <select id="subject" name="subject">
+      <option value="question">Question</option>
+      <option value="bug">Signalement de bug</option>
+      <option value="autre">Autre</option>
+    </select>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Votre message ici..." required></textarea>
+
+    <label>Priorité</label>
+    <div>
+      <label><input type="radio" name="prio" value="faible" checked /> Faible</label>
+      <label><input type="radio" name="prio" value="normale" /> Normale</label>
+      <label><input type="radio" name="prio" value="haute" /> Haute</label>
     </div>
 
-    <div class="row">
-      <div class="field small">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" placeholder="jean@example.com" required />
-      </div>
-
-      <div class="field small">
-        <label for="subject">Sujet</label>
-        <select id="subject" name="subject">
-          <option value="question">Question</option>
-          <option value="bug">Signalement de bug</option>
-          <option value="autre">Autre</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="message">Message</label>
-      <textarea id="message" name="message" placeholder="Écris ton message ici..." required></textarea>
-    </div>
-
-    <div class="field">
-      <label>Priorité</label>
-      <div class="row">
-        <label><input type="radio" name="prio" value="faible" checked /> Faible</label>
-        <label><input type="radio" name="prio" value="normale" /> Normale</label>
-        <label><input type="radio" name="prio" value="haute" /> Haute</label>
-      </div>
-    </div>
-
-    <div class="field">
-      <label><input type="checkbox" id="subscribe" name="subscribe" /> Je souhaite recevoir la newsletter</label>
-    </div>
+    <label><input type="checkbox" id="subscribe" name="subscribe" /> Je souhaite recevoir la newsletter</label>
 
     <div class="actions">
       <button type="reset">Réinitialiser</button>
       <button type="submit">Envoyer</button>
     </div>
 
-    <p class="note">Ce formulaire est un exemple statique — il n'envoie rien au serveur par défaut.</p>
-
-    <h2 style="font-size:14px;margin-top:12px">Données envoyées (simulées)</h2>
+    <p class="note">Ce formulaire est un exemple dynamique et stylisé.</p>
+    <h2 style="font-size:1rem;margin-top:15px;text-align:center">Données envoyées</h2>
     <pre id="output" class="output">Aucune soumission</pre>
   </form>
 
@@ -82,19 +146,18 @@
     const output = document.getElementById('output');
 
     form.addEventListener('submit', function(e){
-      e.preventDefault(); // empêche l'envoi réel
-
+      e.preventDefault();
       const data = new FormData(form);
       const obj = Object.fromEntries(data.entries());
-      // checkbox non-cochée n'apparait pas dans entries — on la gère explicitement
       obj.subscribe = form.subscribe.checked ? 'oui' : 'non';
-
       output.textContent = JSON.stringify(obj, null, 2);
-
-      // message visuel bref
-      const old = document.querySelector('button[type=submit]').textContent;
-      document.querySelector('button[type=submit]').textContent = 'Envoyé ✓';
-      setTimeout(()=> document.querySelector('button[type=submit]').textContent = old, 1200);
+      const btn = form.querySelector('button[type=submit]');
+      btn.textContent = '✔ Envoyé !';
+      btn.style.background = 'linear-gradient(90deg,#22c55e,#16a34a)';
+      setTimeout(()=>{
+        btn.textContent='Envoyer';
+        btn.style.background='linear-gradient(90deg,#8b5cf6,#ec4899)';
+      },2000);
     });
   </script>
 </body>
