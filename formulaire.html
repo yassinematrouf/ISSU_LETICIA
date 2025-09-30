@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formulaire simple</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;}
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f4f7fb;margin:0;padding:20px}
+    .card{background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(20,30,60,0.08);padding:22px;max-width:520px;width:100%}
+    h1{margin:0 0 12px;font-size:20px}
+    .field{display:flex;flex-direction:column;margin-bottom:12px}
+    label{font-size:13px;margin-bottom:6px}
+    input[type="text"],input[type="email"],textarea,select{padding:10px;border:1px solid #dcdfe8;border-radius:8px;font-size:14px}
+    textarea{min-height:100px;resize:vertical}
+    .row{display:flex;gap:12px}
+    .small{flex:1}
+    .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+    button{padding:10px 14px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+    button[type="reset"]{background:#e6eaf5;color:#222}
+    .note{font-size:12px;color:#666;margin-top:10px}
+    pre.output{background:#0b1220;color:#dff0d8;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+    @media (max-width:480px){.row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <form class="card" id="contactForm">
+    <h1>Contact / Test du formulaire</h1>
+
+    <div class="field">
+      <label for="name">Nom complet</label>
+      <input id="name" name="name" type="text" placeholder="Jean Dupont" required />
+    </div>
+
+    <div class="row">
+      <div class="field small">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="jean@example.com" required />
+      </div>
+
+      <div class="field small">
+        <label for="subject">Sujet</label>
+        <select id="subject" name="subject">
+          <option value="question">Question</option>
+          <option value="bug">Signalement de bug</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Écris ton message ici..." required></textarea>
+    </div>
+
+    <div class="field">
+      <label>Priorité</label>
+      <div class="row">
+        <label><input type="radio" name="prio" value="faible" checked /> Faible</label>
+        <label><input type="radio" name="prio" value="normale" /> Normale</label>
+        <label><input type="radio" name="prio" value="haute" /> Haute</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label><input type="checkbox" id="subscribe" name="subscribe" /> Je souhaite recevoir la newsletter</label>
+    </div>
+
+    <div class="actions">
+      <button type="reset">Réinitialiser</button>
+      <button type="submit">Envoyer</button>
+    </div>
+
+    <p class="note">Ce formulaire est un exemple statique — il n'envoie rien au serveur par défaut.</p>
+
+    <h2 style="font-size:14px;margin-top:12px">Données envoyées (simulées)</h2>
+    <pre id="output" class="output">Aucune soumission</pre>
+  </form>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const output = document.getElementById('output');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault(); // empêche l'envoi réel
+
+      const data = new FormData(form);
+      const obj = Object.fromEntries(data.entries());
+      // checkbox non-cochée n'apparait pas dans entries — on la gère explicitement
+      obj.subscribe = form.subscribe.checked ? 'oui' : 'non';
+
+      output.textContent = JSON.stringify(obj, null, 2);
+
+      // message visuel bref
+      const old = document.querySelector('button[type=submit]').textContent;
+      document.querySelector('button[type=submit]').textContent = 'Envoyé ✓';
+      setTimeout(()=> document.querySelector('button[type=submit]').textContent = old, 1200);
+    });
+  </script>
+</body>
+</html>
